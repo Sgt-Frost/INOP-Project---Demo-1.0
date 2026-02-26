@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandino: General de Hombres Libres | Cómic Interactivo</title>
+    <meta name="description"
+        content="Una experiencia interactiva sobre la lucha de Sandino por la soberanía de Nicaragua. Lee los capítulos y toma decisiones históricas.">
+    <meta name="theme-color" content="#1a237e">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Bangers&family=Comic+Neue:wght@400;700&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos: solo style.css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main id="app">
+
+        <!-- ================================================ -->
+        <!--  VISTA 1: INICIO — Pantalla de portada           -->
+        <!-- ================================================ -->
+        <section id="home-view" class="view">
+
+            <!-- Botón de Menú (Hamburguesa) -->
+            <button id="btn-menu" class="btn-menu" aria-label="Abrir selección de capítulos">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Menú Lateral (Side Menu) -->
+            <div id="side-menu" class="side-menu">
+                <button id="btn-close-menu" class="btn-close-menu">&times;</button>
+                <h2 class="menu-title">Selección de Capítulos</h2>
+                <div id="chapter-grid" class="chapter-list">
+                    <!-- Se llena dinámicamente desde ui.js -->
+                </div>
+            </div>
+
+            <!-- Fondo decorativo: líneas de cómic -->
+            <div class="landing-bg-lines"></div>
+
+            <div class="landing-content">
+                <!-- Etiqueta superior -->
+                <div class="landing-tag">📖 Cómic Interactivo</div>
+
+                <!-- Título principal -->
+                <h1 class="landing-title">
+                    <span class="title-line-1">Sandino</span>
+                    <span class="title-line-2">General de<br>Hombres Libres</span>
+                </h1>
+
+                <!-- Decoración: línea roja -->
+                <div class="landing-divider"></div>
+
+                <!-- Subtítulo -->
+                <p class="landing-subtitle">
+                    La lucha por la soberanía y la dignidad de Nicaragua
+                </p>
+
+                <!-- BOTÓN PRINCIPAL -->
+                <button id="btn-start-story" class="btn-start">
+                    ▶ Iniciar Historia
+                </button>
+
+                <!-- Pequeña nota -->
+                <p class="landing-hint">Capítulo 1 de 5</p>
+            </div>
+
+        </section>
+
+        <!-- ================================================ -->
+        <!--  VISTA 2: CÓMIC — Lectura del capítulo           -->
+        <!-- ================================================ -->
+        <section id="comic-view" class="view hidden">
+
+            <!-- Botón regresar al inicio -->
+            <button id="btn-back-home" class="btn-back-home" aria-label="Regresar al inicio">
+                ← Inicio
+            </button>
+
+            <div id="scene-container" class="comic-container">
+                <!-- Fondo de la escena -->
+                <div id="scene-background" class="full-bg"></div>
+
+                <!-- Panel de elecciones -->
+                <div id="choices-overlay" class="choices-panel hidden">
+                    <h3>¿Qué decisión tomará el General?</h3>
+                    <div id="choices-list" class="choice-grid"></div>
+                </div>
+
+                <!-- Cuadro de diálogo -->
+                <div id="dialogue-box" class="ui-panel bubble-neutral">
+                    <div id="char-portrait-square" class="char-portrait-box-mini"></div>
+                    <div class="bubble-tail"></div>
+                    <div class="dialogue-content">
+                        <h4 id="char-name">Nombre</h4>
+                        <p id="dialogue-text">Texto del diálogo...</p>
+                    </div>
+                    <button id="btn-next-dialogue" class="next-btn">Siguiente</button>
+                </div>
+
+                <!-- Input oculto para subir imágenes -->
+                <input type="file" id="story-file-input" class="hidden" accept="image/*">
+
+            </div>
+        </section>
+
+        <!-- Vista de carga -->
+        <section id="loading-view" class="view hidden">
+            <div class="loader-content">
+                <h1>Cargando capítulo...</h1>
+                <div class="spinner"></div>
+            </div>
+        </section>
+
+        <!-- Audio de fondo -->
+        <audio id="bgm-player" loop></audio>
+        <audio id="sfx-player"></audio>
+
+    </main>
+
+    <!-- Scripts — orden importante: datos → state → audio → engine → ui → app -->
+    <script src="js/chapters-data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
